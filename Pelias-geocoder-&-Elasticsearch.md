@@ -17,11 +17,65 @@ for repository in schema whosonfirst geonames openaddresses openstreetmap polyli
 done
 ```
 Config
+```
+"api": {
+        "services":{
+           "libpostal": {
+                "url": "http://localhost:4400"
+           }
+        },
+    "accessLog": "common",
+// ... default config ...
 
+```
+Data for the Placeholder service
+```
+curl -s https://data.geocode.earth/placeholder/store.sqlite3.gz | gunzip > data/store.sqlite3;
+mv data/ placeholder/
+```
 Run all of the services
 ```
 docker run -d -p 4400:4400 pelias/libpostal-service
 screen -S pelias-placeholder -dm bash -c "cd pelias/placeholder; npm start"
 screen -S pelias-pip -dm bash -c "cd pelias/pip-service; npm start"
 screen -S pelias-api -dm bash -c "cd pelias/api; npm start"
+```
+
+Data imports
+From openstreetmap .osm.pbf files
+Configure the main pelias.json
+```
+ "openstreetmap": {
+      "datapath": "/root",
+      "leveldbpath": "/tmp",
+      "import": [{
+        "filename": "city1.osm.pbf"
+      },{"filename": "city2.osm.pbf"}]
+    }
+```
+```
+cd pelias/openstreetmap/
+npm start
+```
+From GTFS files
+```
+git clone https://github.com/HSLdevcom/pelias-gtfs.git
+cd pelias-gtfs/
+npm install
+node import.js -d /path/to/gtfs
+```
+Configure imported Pelias data sources in pelias.json
+```
+"targets": {
+      "auto_discover": true,
+      "canonical_sources": ["whosonfirst", "openstreetmap", "openaddresses", "geonames", "gtfs"]
+// ... default values ...
+"source_aliases": {
+        "osm": [ "openstreetmap" ],
+        "gtfs":[ "gtfs"  ],
+        "oa":  [ "openaddresses" ],
+        "gn":  [ "geonames" ],
+        "wof": [ "whosonfirst" ]
+      },
+// ... default values ...
 ```
