@@ -16,3 +16,12 @@ for repository in schema whosonfirst geonames openaddresses openstreetmap polyli
 	popd > /dev/null                                      # return to code directory
 done
 ```
+Config
+
+Run all of the services
+```
+docker run -d -p 4400:4400 pelias/libpostal-service
+screen -S pelias-placeholder -dm bash -c "cd /root/pelias/placeholder; npm start"
+screen -S pelias-pip -dm bash -c "cd /root/pelias/pip-service; npm start"
+screen -S pelias-api -dm bash -c "cd /root/pelias/api; npm start"
+```
