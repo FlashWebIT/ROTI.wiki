@@ -12,4 +12,4 @@
     * [EMQX MQTT Broker](https://github.com/FlashWebIT/ROTI/wiki/EMQX-MQTT-Broker)
     * [Feed GTFS Realtime data to the MQTT broker (gtfsrthttp2mqtt)](https://github.com/FlashWebIT/ROTI/wiki/Feed-GTFS-Realtime-data-to-the-MQTT-broker-(gtfsrthttp2mqtt))
     * [Ports / Firewall / Reverse proxy-ing](https://github.com/FlashWebIT/ROTI/wiki/Ports-firewall-reverse-proxy)
-    * [Auto-starting everything on boot](https://github.com/FlashWebIT/ROTI/wiki/Auto--starting-everything-on-boot)
+    * [Auto-starting everything on boot](https://github.com/FlashWebIT/ROTI/wiki/Auto-starting-everything-on-boot)
