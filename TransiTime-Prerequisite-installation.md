@@ -24,6 +24,7 @@ sudo nano /etc/systemd/system/tomcat.service
 ```
 CREATE DATABASE `DB_NAME`;
 CREATE USER DB_USER@localhost IDENTIFIED BY 'DB_PASS';
+GRANT ALL PRIVILEGES ON DB_PASS.* TO 'DB_USER'@'localhost';
 FLUSH PRIVILEGES;
 ```
 
