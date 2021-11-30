@@ -5,7 +5,7 @@
     * [Getting and building from source](https://github.com/FlashWebIT/ROTI/wiki/TransiTime-Building)
     * [Configuring the transitime cores](https://github.com/FlashWebIT/ROTI/wiki/TransiTime-Config)
     * [Importing data](https://github.com/FlashWebIT/ROTI/wiki/TransiTime-Import)
-    * [Creating API keys and WebAgencies](https://github.com/FlashWebIT/ROTI/wiki/TransiTime-Building)
+    * [Creating API keys and WebAgencies](https://github.com/FlashWebIT/ROTI/wiki/TransiTime-SchemaCreation)
     * [Running everything and setting up to start on boot](https://github.com/FlashWebIT/ROTI/wiki/TransiTime-Running)
     * [Accessing and testing the data](https://github.com/FlashWebIT/ROTI/wiki/TransiTime-Testing)
 * [Digitransit (Route planning)](https://github.com/FlashWebIT/ROTI/wiki/Digitransit-(Route-planning))
