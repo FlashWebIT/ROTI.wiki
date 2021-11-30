@@ -21,6 +21,12 @@ sudo chown -R tomcat webapps/ work/ temp/ logs/
 sudo nano /etc/systemd/system/tomcat.service
 ```
 
+```
+CREATE DATABASE `DB_NAME`;
+CREATE USER DB_USER@localhost IDENTIFIED BY 'DB_PASS';
+FLUSH PRIVILEGES;
+```
+
 /etc/systemd/system/tomcat.service
 ```
 [Unit]
