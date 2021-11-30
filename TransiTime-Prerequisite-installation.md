@@ -1,6 +1,6 @@
 ```
 sudo apt-get update
-sudo apt install openjdk-8-jdk maven lamp-server^ phpmyadmin
+sudo apt install openjdk-8-jdk maven lamp-server^ phpmyadmin git
 sudo update-java-alternatives -l
 sudo update-java-alternatives -s java-1.8.0-openjdk-amd64
 java -version
