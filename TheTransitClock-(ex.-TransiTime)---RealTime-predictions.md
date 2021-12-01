@@ -1,1 +1,7 @@
--
+- [Prerequisite installation & db setup](https://github.com/FlashWebIT/ROTI/wiki/TransiTime-Prerequisite-installation)
+- [Getting and building from source, creating db structures](https://github.com/FlashWebIT/ROTI/wiki/TransiTime-Building)
+- [Creating API keys and WebAgencies](https://github.com/FlashWebIT/ROTI/wiki/TransiTime-InsertWebAPIData)
+- [Configuring the transitime cores](https://github.com/FlashWebIT/ROTI/wiki/TransiTime-Config)
+- [Importing data](https://github.com/FlashWebIT/ROTI/wiki/TransiTime-Import)
+- [Running everything, setting up to start on boot and updating the data](https://github.com/FlashWebIT/ROTI/wiki/TransiTime-Running)
+- [Accessing and testing the data](https://github.com/FlashWebIT/ROTI/wiki/TransiTime-Testing)
