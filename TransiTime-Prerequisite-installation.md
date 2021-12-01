@@ -1,3 +1,8 @@
+Tested working dependency versions:
+* Tomcat 8.5.73
+* Java OpenJDK 64-Bit Server VM 1.8.0_292
+* MySQL Server 5.7.36
+
 ```
 sudo apt-get update
 sudo apt install openjdk-8-jdk maven lamp-server^ phpmyadmin git
