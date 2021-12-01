@@ -1,3 +1,4 @@
+Reference the AGENCY.xml of your first and main agency, the one for which you have imported the WebStructs too.
 ```
 java \
   -cp Core.jar org.transitclock.applications.CreateAPIKey \
@@ -8,6 +9,7 @@ java \
   -p "000000000" \
   -d "Description"
 ```
+Complete the hibernate params with the access details for our first and main agency, the one for which you have imported the WebStructs. The following command line parameters should match the details for the agency you are adding to the database at the time.
 ```
 java \
   -Dhibernate.connection.url=jdbc:mysql://localhost/DB_NAME \
