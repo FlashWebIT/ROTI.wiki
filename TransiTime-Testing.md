@@ -3,6 +3,7 @@ Go to `http://server-address:8080/web/` to see maps, reports and server status o
 If something doesn't work, check out TheTransitClock issues, Google Groups, etc.
 
 https://github.com/TheTransitClock/transitime/issues
+
 https://groups.google.com/g/thetransitclock
 https://github.com/transitime/core
 
