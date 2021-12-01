@@ -2,7 +2,7 @@ Tested working dependency versions:
 * Tomcat 8.5.73
 * Java OpenJDK 64-Bit Server VM 1.8.0_292
 * MySQL Server 5.7.36
-
+## Prerequisite installation
 ```
 sudo apt-get update
 sudo apt install openjdk-8-jdk maven lamp-server^ phpmyadmin git
@@ -10,7 +10,7 @@ sudo update-java-alternatives -l
 sudo update-java-alternatives -s java-1.8.0-openjdk-amd64
 java -version
 ```
-
+## Environment preparation
 ```
 sudo groupadd tomcat
 sudo useradd -s /bin/false -g tomcat -d /opt/tomcat tomcat
@@ -62,6 +62,7 @@ GRANT ALL PRIVILEGES ON DB_NAME.* TO 'DB_USER'@'localhost';
 FLUSH PRIVILEGES;
 ```
 Exit with `CTRL+D` to continue in shell.
+## Running Tomcat, setting to run on boot and allowing port access through the firewall
 ```
 sudo systemctl daemon-reload
 sudo systemctl start tomcat
