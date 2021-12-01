@@ -2,7 +2,7 @@
 * [Intended system architecture](https://github.com/FlashWebIT/ROTI/wiki/Architectural-service-diagram)
 * [TheTransitClock (ex. TransiTime) RealTime predictions](https://github.com/FlashWebIT/ROTI/wiki/TheTransitClock-(ex.-TransiTime)---RealTime-predictions)
     * [Prerequisite installation & db setup](https://github.com/FlashWebIT/ROTI/wiki/TransiTime-Prerequisite-installation)
-    * [Getting and building from source](https://github.com/FlashWebIT/ROTI/wiki/TransiTime-Building)
+    * [Getting and building from source, populating db structures](https://github.com/FlashWebIT/ROTI/wiki/TransiTime-Building)
     * [Configuring the transitime cores](https://github.com/FlashWebIT/ROTI/wiki/TransiTime-Config)
     * [Importing data](https://github.com/FlashWebIT/ROTI/wiki/TransiTime-Import)
     * [Creating API keys and WebAgencies](https://github.com/FlashWebIT/ROTI/wiki/TransiTime-InsertWebAPIData)
