@@ -61,7 +61,7 @@ CREATE USER DB_USER@localhost IDENTIFIED BY 'DB_PASS';
 GRANT ALL PRIVILEGES ON DB_NAME.* TO 'DB_USER'@'localhost';
 FLUSH PRIVILEGES;
 ```
-Exit with `CTRL+D` to continue in shell.
+Exit with `CTRL+D` to continue in shell. You need to create databases for the secondary agencies and grant the user privileges for them.
 ## Running Tomcat, setting to run on boot and allowing port access through the firewall
 ```
 sudo systemctl daemon-reload
