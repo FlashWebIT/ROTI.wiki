@@ -1,3 +1,4 @@
+# Downloading and building the software
 ```
 git clone https://github.com/TheTransitClock/transitime.git
 cd transitime/
