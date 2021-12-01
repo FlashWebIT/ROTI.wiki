@@ -32,7 +32,7 @@ java \
   -cp transitclock/target/Core.jar org.transitclock.db.webstructs.WebAgency \
   SECONDARYAGENCY_ID \
   127.0.0.1 \
-  SECONDARY_NAME \
+  SECONDARY_DB_NAME \
   mysql \
   0.0.0.0 \
   DB_USER \
