@@ -20,22 +20,7 @@ sudo chmod g+x conf
 sudo chown -R tomcat webapps/ work/ temp/ logs/
 sudo nano /etc/systemd/system/tomcat.service
 ```
-Run `mysql -u root` and run:
-```
-CREATE DATABASE `DB_NAME`;
-CREATE USER DB_USER@localhost IDENTIFIED BY 'DB_PASS';
-GRANT ALL PRIVILEGES ON DB_NAME.* TO 'DB_USER'@'localhost';
-FLUSH PRIVILEGES;
-```
-Exit with `CTRL+D` and continue in shell:
-``` 
-java -jar SchemaGenerator.jar -o /tmp -p org.transitclock.db.structs
-java -jar SchemaGenerator.jar -o /tmp -p org.transitclock.db.webstructs
-mysql -u DB_USER -p -D DB_NAME < ddl_mysql_org_transitclock_db_structs.sql 
-mysql -u DB_USER -p -D DB_NAME < ddl_mysql_org_transitclock_db_webstructs.sql 
-```
-
-/etc/systemd/system/tomcat.service
+Add this to `/etc/systemd/system/tomcat.service`
 ```
 [Unit]
 Description=Apache Tomcat Web Application Container
@@ -63,7 +48,15 @@ Restart=always
 [Install]
 WantedBy=multi-user.target
 ```
-
+Exit and save with `CTRL+X`, followed by `Y` to continue in shell.
+Now execute `mysql -u root` and run:
+```
+CREATE DATABASE `DB_NAME`;
+CREATE USER DB_USER@localhost IDENTIFIED BY 'DB_PASS';
+GRANT ALL PRIVILEGES ON DB_NAME.* TO 'DB_USER'@'localhost';
+FLUSH PRIVILEGES;
+```
+Exit with `CTRL+D` to continue in shell.
 ```
 sudo systemctl daemon-reload
 sudo systemctl start tomcat
