@@ -5,6 +5,7 @@ If something doesn't work, check out TheTransitClock issues, Google Groups, etc.
 https://github.com/TheTransitClock/transitime/issues
 
 https://groups.google.com/g/thetransitclock
+
 https://github.com/transitime/core
 
 Another tip: if you set a valid logging location, watch for its size! It may get very large and clutter your disk.
