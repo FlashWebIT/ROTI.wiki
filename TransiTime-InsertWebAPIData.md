@@ -23,4 +23,17 @@ java \
   0.0.0.0 \
   DB_USER \
   DB_PASS
+
+java \
+  -Dhibernate.connection.url=jdbc:mysql://localhost/DB_NAME \
+  -Dhibernate.connection.username=DB_USER \
+  -Dhibernate.connection.password=DB_PASS \
+  -cp transitclock/target/Core.jar org.transitclock.db.webstructs.WebAgency \
+  SECONDARYAGENCY_ID \
+  127.0.0.1 \
+  SECONDARY_NAME \
+  mysql \
+  0.0.0.0 \
+  DB_USER \
+  DB_PASS
 ```
