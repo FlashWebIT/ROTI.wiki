@@ -1,7 +1,7 @@
 Reference the AGENCY.xml of your first and main agency, the one for which you have imported the WebStructs too.
 ```
 java \
-  -cp Core.jar org.transitclock.applications.CreateAPIKey \
+  -cp transitclock/target/Core.jar org.transitclock.applications.CreateAPIKey \
   -c "/usr/local/transitclock/config/AGENCY.xml" \
   -n "Name" \
   -u "https://url" \
@@ -15,7 +15,7 @@ java \
   -Dhibernate.connection.url=jdbc:mysql://localhost/DB_NAME \
   -Dhibernate.connection.username=DB_USER \
   -Dhibernate.connection.password=DB_PASS \
-  -cp Core.jar org.transitclock.db.webstructs.WebAgency \
+  -cp transitclock/target/Core.jar org.transitclock.db.webstructs.WebAgency \
   GTFS_AGENCY_ID \
   127.0.0.1 \
   DB_NAME \
