@@ -26,6 +26,14 @@ Config
         },
     "accessLog": "common",
 // ... default config ...
+```
+Creating the base schema
+```
+sudo /usr/share/elasticsearch/bin/elasticsearch-plugin install analysis-icu
+sudo service elasticsearch restart
+cd schema
+./bin/create_index
+```
 
 ```
 Data for the Placeholder service
@@ -33,17 +41,9 @@ Data for the Placeholder service
 curl -s https://data.geocode.earth/placeholder/store.sqlite3.gz | gunzip > data/store.sqlite3;
 mv data/ placeholder/
 ```
-Run all of the services
-```
-docker run -d -p 4400:4400 pelias/libpostal-service
-screen -S pelias-placeholder -dm bash -c "cd pelias/placeholder; npm start"
-screen -S pelias-pip -dm bash -c "cd pelias/pip-service; npm start"
-screen -S pelias-api -dm bash -c "cd pelias/api; npm start"
-```
-
 Data imports
 From openstreetmap .osm.pbf files
-Configure the main pelias.json
+Configure the main pelias.json with the file locations
 ```
  "openstreetmap": {
       "datapath": "/root",
@@ -53,6 +53,7 @@ Configure the main pelias.json
       },{"filename": "city2.osm.pbf"}]
     }
 ```
+Run the import
 ```
 cd pelias/openstreetmap/
 npm start
@@ -78,4 +79,11 @@ Configure imported Pelias data sources in pelias.json
         "wof": [ "whosonfirst" ]
       },
 // ... default values ...
+```
+Run all of the services
+```
+docker run -d -p 4400:4400 pelias/libpostal-service
+screen -S pelias-placeholder -dm bash -c "cd pelias/placeholder; npm start"
+screen -S pelias-pip -dm bash -c "cd pelias/pip-service; npm start"
+screen -S pelias-api -dm bash -c "cd pelias/api; npm start"
 ```
