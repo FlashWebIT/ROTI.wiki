@@ -35,7 +35,7 @@ cd schema
 ./bin/create_index
 ```
 
-```
+
 Data for the Placeholder service
 ```
 curl -s https://data.geocode.earth/placeholder/store.sqlite3.gz | gunzip > data/store.sqlite3;
