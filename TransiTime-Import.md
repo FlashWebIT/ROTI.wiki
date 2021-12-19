@@ -6,6 +6,7 @@ java \
   -Dtransitclock.logging.dir=/tmp \
   -Dtransitclock.configFiles=/usr/local/transitclock/config/AGENCY.xml  \
   -jar transitclock/target/GtfsFileProcessor.jar \
+  -storeNewRevs \
   -gtfsZipFileName /PATH/TO/YOUR/GTFS.zip \
   -maxTravelTimeSegmentLength 400
 java \
@@ -13,6 +14,7 @@ java \
   -Dtransitclock.logging.dir=/tmp \
   -Dtransitclock.configFiles=/usr/local/transitclock/config/SECONDARYAGENCY.xml  \
   -jar transitclock/target/GtfsFileProcessor.jar \
+  -storeNewRevs \
   -gtfsZipFileName /PATH/TO/YOUR/SECONDARYGTFS.zip \
   -maxTravelTimeSegmentLength 400
 
