@@ -78,6 +78,7 @@ java \
   -Dtransitclock.logging.dir=/tmp \
   -Dtransitclock.configFiles=/usr/local/transitclock/config/AGENCY.xml  \
   -jar transitclock/target/GtfsFileProcessor.jar \
+  -storeNewRevs \
   -gtfsZipFileName /PATH/TO/YOUR/GTFS.zip \
   -maxTravelTimeSegmentLength 400
 java \
@@ -85,11 +86,9 @@ java \
   -Dtransitclock.logging.dir=/tmp \
   -Dtransitclock.configFiles=/usr/local/transitclock/config/SECONDARYAGENCY.xml  \
   -jar transitclock/target/GtfsFileProcessor.jar \
+  -storeNewRevs \
   -gtfsZipFileName /PATH/TO/YOUR/SECONDARYGTFS.zip \
   -maxTravelTimeSegmentLength 400
-
-mysql -u "DB_USER" -p"DB_PASS" -D "DB_NAME" -e "UPDATE ActiveRevisions SET configRev=configRev+1,travelTimesRev=travelTimesRev+1;"
-mysql -u "DB_USER" -p"DB_PASS" -D "SECONDARY_NAME" -e "UPDATE ActiveRevisions SET configRev=configRev+1,travelTimesRev=travelTimesRev+1;"
 
 screen -X -S tccoreAGENCY quit
 screen -X -S tccoreSECONDARYAGENCY quit
