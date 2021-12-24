@@ -1,4 +1,4 @@
-You need to create one Hibernate XML with database parameters and one TransitClock XML file with database parameters and GPS data source for each agency you are adding.
+You need to create one Hibernate XML with database parameters and one TransitClock XML file with database parameters and GPS data source for each agency you are adding. My advice is to replace AGENCY with a simple keyword identifying your agency so that you know what you're editing if you have a multi-tenant setup.
 
 */usr/local/transitclock/config/hibernate_AGENCY.cfg.xml*
 ```
@@ -20,29 +20,38 @@ You need to create one Hibernate XML with database parameters and one TransitClo
    <property name="hibernate.c3p0.timeout">300</property>
    <property name="hibernate.c3p0.max_statements">50</property>
    <property name="hibernate.jdbc.batch_size">25</property>
-<property name="hibernate.connection.url">jdbc:DB-TYPE://DB-HOST/DB-NAME (jdbc:mysql://localhost/...)</property>
-    <property name="hibernate.connection.username">DB-USER</property>
-    <property name="hibernate.connection.password">DB-PASSWORD</property>
+   <property name="hibernate.connection.url">jdbc:DB-TYPE://DB-HOST/DB-NAME (jdbc:mysql://localhost/...)</property>
+   <property name="hibernate.connection.username">DB-USER</property>
+   <property name="hibernate.connection.password">DB-PASSWORD</property>
         <mapping resource="named_queries.hbm.xml" />
  </session-factory>
 </hibernate-configuration>
 ```
 
 */usr/local/transitclock/config/AGENCY.xml*
+Please pay attention to adjust this according to your data source. The file example below contains example both for getting GPS data both from a [GTFS-Realtime VehiclePositions protocol buffer feed](https://developers.google.com/transit/gtfs-realtime/guides/vehicle-positions) or from a [Traccar](https://github.com/traccar/traccar) (open source AVL platform) instance for which you have the link and credentials.
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <transitclock>
     <modules>
+        <!-- only keep one of the lines below according to how you're getting GPS data - either GTFS-RealTime VehiclePositions or Traccar -->
         <optionalModulesList>org.transitclock.core.schedBasedPreds.SchedBasedPredsModule;org.transitclock.avl.GtfsRealtimeModule</optionalModulesList>
+        <optionalModulesList>org.transitclock.core.schedBasedPreds.SchedBasedPredsModule;org.transitclock.custom.traccar.TraccarAVLModule</optionalModulesList>
     </modules>
     <autoBlockAssigner><autoAssignerEnabled>true</autoAssignerEnabled></autoBlockAssigner>
     <core>
         <agencyId>GTFS AGENCY ID</agencyId>
     </core>
     <avl>
-        <!-- URL for GTFS realtime vechicle location stream -->
+        <!-- providing details for connection and authentication in order to pull location details from Traccar, omit if you're configuring GTFS realtime below -->
+        <traccar>
+                <baseurl>http://localhost:8082 - or whatever your traccar instance address is</baseurl>
+                <email>access_email_for_traccar</email>
+                <password>access_password_for_traccar</password>
+        </traccar>
+        <!-- URL for GTFS realtime vechicle location feed, omit if you have provided connection details for Traccar above -->
         <gtfsRealtimeFeedURI>GTFS REALTIME VEHICLE POSITIONS URL</gtfsRealtimeFeedURI>
-                <url>GTFS REALTIME VEHICLE POSITIONS URL</url>
+        <url>GTFS REALTIME VEHICLE POSITIONS URL</url>
         <minLatitude>COMPLETE FOR YOUR AREA - these fit all of Romania! 43.82247</minLatitude>
         <minLongitude>COMPLETE FOR YOUR AREA - these fit all of Romania! 20.40503</minLongitude>
         <maxLatitude>COMPLETE FOR YOUR AREA - these fit all of Romania! 47.96214</maxLatitude>
